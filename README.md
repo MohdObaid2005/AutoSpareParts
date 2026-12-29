@@ -1,7 +1,7 @@
 # Auto Spare Parts Management System
 
 A desktop application for an auto spare parts company with two branches.
-University database course project (team of two).
+University database course project.
 
 ## Technologies
 Java 17, JavaFX, JDBC, MySQL 8, Maven
