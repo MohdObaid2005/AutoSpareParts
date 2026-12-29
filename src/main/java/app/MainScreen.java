@@ -21,6 +21,8 @@ public class MainScreen {
         Button btnPurchases = new Button("Purchases");
         Button btnSales = new Button("Sales");
         Button btnCustomers = new Button("Customers");
+        Button btnSuppliers = new Button("Suppliers");
+        Button btnEmployees = new Button("Employees");
         Button btnReports = new Button("Reports");
         Button btnLogout = new Button("Logout");
 
@@ -29,6 +31,9 @@ public class MainScreen {
         btnPurchases.setOnAction(e -> root.setCenter(new PurchasesScreen().getView()));
         btnSales.setOnAction(e -> root.setCenter(new SalesScreen().getView()));
         btnCustomers.setOnAction(e -> root.setCenter(new CustomersScreen().getView()));
+        btnSuppliers.setOnAction(e -> root.setCenter(new SuppliersScreen().getView()));
+        btnEmployees.setOnAction(e -> root.setCenter(new EmployeesScreen().getView()));
+        btnEmployees.setDisable(!CurrentUser.role.equals("Owner"));
         btnReports.setOnAction(e -> root.setCenter(new ReportsScreen().getView()));
         btnReports.setDisable(CurrentUser.role.equals("Employee"));
         btnLogout.setOnAction(e -> {
@@ -37,7 +42,7 @@ public class MainScreen {
         });
 
         VBox menu = new VBox(8, lblUser, btnParts, btnInventory, btnPurchases, btnSales, btnCustomers,
-                btnReports, btnLogout);
+                btnSuppliers, btnEmployees, btnReports, btnLogout);
         menu.getStyleClass().add("menu");
 
         root.setLeft(menu);
